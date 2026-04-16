@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>МОНГОЛ ДЭЛГҮҮР</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0d0d0d;
+    --paper: #f5f0e8;
+    --cream: #faf7f2;
+    --gold: #c8952a;
+    --gold-light: #e8b84b;
+    --rust: #b84b2a;
+    --sage: #5a7a5c;
+    --stone: #8c8278;
+    --border: rgba(13,13,13,0.12);
+  }
+
+- { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+font-family: ‘DM Sans’, sans-serif;
+background: var(–cream);
+color: var(–ink);
+overflow-x: hidden;
+}
+
+/* HEADER */
+header {
+background: var(–ink);
+color: var(–paper);
+padding: 0 48px;
+position: sticky;
+top: 0;
+z-index: 100;
+display: flex;
+align-items: center;
+justify-content: space-between;
+height: 72px;
+border-bottom: 2px solid var(–gold);
+}
+
+.logo {
+font-family: ‘Playfair Display’, serif;
+font-size: 1.6rem;
+font-weight: 900;
+letter-spacing: 0.08em;
+color: var(–gold-light);
+}
+
+.logo span { color: var(–paper); }
+
+nav { display: flex; gap: 32px; align-items: center; }
+
+nav a {
+color: var(–paper);
+text-decoration: none;
+font-size: 0.85rem;
+font-weight: 500;
+letter-spacing: 0.1em;
+text-transform: uppercase;
+opacity: 0.8;
+transition: opacity 0.2s, color 0.2s;
+}
+
+nav a:hover { opacity: 1; color: var(–gold-light); }
+
+.cart-btn {
+background: var(–gold);
+color: var(–ink);
+border: none;
+padding: 10px 20px;
+font-family: ‘DM Sans’, sans-serif;
+font-weight: 600;
+font-size: 0.82rem;
+letter-spacing: 0.08em;
+text-transform: uppercase;
+cursor: pointer;
+display: flex;
+align-items: center;
+gap: 8px;
+transition: background 0.2s;
+}
+
+.cart-btn:hover { background: var(–gold-light); }
+
+.cart-count {
+background: var(–rust);
+color: white;
+border-radius: 50%;
+width: 20px;
+height: 20px;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 0.72rem;
+font-weight: 700;
+}
+
+/* HERO */
+.hero {
+background: var(–ink);
+color: var(–paper);
+display: grid;
+grid-template-columns: 1fr 1fr;
+min-height: 520px;
+overflow: hidden;
+position: relative;
+}
+
+.hero::after {
+content: ‘’;
+position: absolute;
+top: 0; right: 50%;
+bottom: 0; left: 0;
+background: repeating-linear-gradient(
+45deg,
+transparent,
+transparent 40px,
+rgba(200,149,42,0.04) 40px,
+rgba(200,149,42,0.04) 80px
+);
+pointer-events: none;
+}
+
+.hero-text {
+padding: 80px 64px;
+display: flex;
+flex-direction: column;
+justify-content: center;
+gap: 24px;
+position: relative;
+z-index: 1;
+}
+
+.hero-eyebrow {
+font-size: 0.75rem;
+font-weight: 600;
+letter-spacing: 0.25em;
+text-transform: uppercase;
+color: var(–gold);
+}
+
+.hero-title {
+font-family: ‘Playfair Display’, serif;
+font-size: clamp(2.8rem, 5vw, 4.2rem);
+font-weight: 900;
+line-height: 1.08;
+}
+
+.hero-title em {
+font-style: italic;
+color: var(–gold-light);
+}
+
+.hero-desc {
+font-size: 1rem;
+line-height: 1.7;
+opacity: 0.72;
+max-width: 400px;
+}
+
+.hero-actions { display: flex; gap: 16px; align-items: center; margin-top: 8px; }
+
+.btn-primary {
+background: var(–gold);
+color: var(–ink);
+border: none;
+padding: 14px 32px;
+font-family: ‘DM Sans’, sans-serif;
+font-weight: 600;
+font-size: 0.88rem;
+letter-spacing: 0.08em;
+text-transform: uppercase;
+cursor: pointer;
+transition: all 0.2s;
+}
+
+.btn-primary:hover { background: var(–gold-light); transform: translateY(-2px); }
+
+.btn-ghost {
+background: transparent;
+color: var(–paper);
+border: 1px solid rgba(245,240,232,0.3);
+padding: 14px 32px;
+font-family: ‘DM Sans’, sans-serif;
+font-weight: 500;
+font-size: 0.88rem;
+letter-spacing: 0.08em;
+text-transform: uppercase;
+cursor: pointer;
+transition: all 0.2s;
+}
+
+.btn-ghost:hover { border-color: var(–gold); color: var(–gold-light); }
+
+.hero-image {
+background: linear-gradient(135deg, #1a1410 0%, #2d2018 50%, #1a1410 100%);
+position: relative;
+display: flex;
+align-items: center;
+justify-content: center;
+overflow: hidden;
+}
+
+.hero-image-placeholder {
+width: 280px;
+height: 340px;
+background: linear-gradient(160deg, #3a2a1a, #2a1a0a);
+border: 1px solid rgba(200,149,42,0.3);
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+gap: 16px;
+color: var(–gold);
+font-size: 3rem;
+position: relative;
+z-index: 1;
+box-shadow: 0 24px 80px rgba(0,0,0,0.6);
+}
+
+.hero-image-placeholder p {
+font-size: 0.75rem;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+opacity: 0.6;
+font-family: ‘DM Sans’, sans-serif;
+}
+
+.hero-badge {
+position: absolute;
+bottom: 32px;
+right: 32px;
+background: var(–rust);
+color: white;
+padding: 12px 20px;
+font-size: 0.75rem;
+font-weight: 700;
+letter-spacing: 0.1em;
+text-transform: uppercase;
+transform: rotate(-3deg);
+}
+
+/* CATEGORIES */
+.section { padding: 80px 48px; }
+
+.section-header {
+display: flex;
+align-items: flex-end;
+justify-content: space-between;
+margin-bottom: 48px;
+}
+
+.section-title {
+font-family: ‘Playfair Display’, serif;
+font-size: 2.2rem;
+font-weight: 700;
+line-height: 1.2;
+}
+
+.section-title span {
+display: block;
+font-size: 0.72rem;
+font-weight: 600;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+color: var(–gold);
+margin-bottom: 8px;
+font-family: ‘DM Sans’, sans-serif;
+}
+
+.see-all {
+color: var(–stone);
+text-decoration: none;
+font-size: 0.82rem;
+font-weight: 500;
+letter-spacing: 0.1em;
+text-transform: uppercase;
+border-bottom: 1px solid var(–stone);
+padding-bottom: 2px;
+transition: color 0.2s, border-color 0.2s;
+}
+
+.see-all:hover { color: var(–gold); border-color: var(–gold); }
+
+.categories-grid {
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+gap: 2px;
+}
+
+.cat-card {
+background: var(–ink);
+color: var(–paper);
+padding: 48px 32px;
+cursor: pointer;
+position: relative;
+overflow: hidden;
+transition: transform 0.3s;
+}
+
+.cat-card::before {
+content: ‘’;
+position: absolute;
+inset: 0;
+background: var(–gold);
+transform: translateY(101%);
+transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+}
+
+.cat-card:hover::before { transform: translateY(0); }
+.cat-card:hover { color: var(–ink); }
+.cat-card:hover .cat-icon { color: var(–ink); }
+
+.cat-icon {
+font-size: 2.4rem;
+margin-bottom: 16px;
+position: relative;
+z-index: 1;
+transition: color 0.3s;
+color: var(–gold-light);
+}
+
+.cat-name {
+font-family: ‘Playfair Display’, serif;
+font-size: 1.3rem;
+font-weight: 700;
+position: relative;
+z-index: 1;
+margin-bottom: 6px;
+}
+
+.cat-count {
+font-size: 0.78rem;
+opacity: 0.6;
+position: relative;
+z-index: 1;
+letter-spacing: 0.05em;
+}
+
+/* PRODUCTS */
+.products-bg { background: var(–paper); }
+
+.products-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 2px;
+}
+
+.product-card {
+background: white;
+cursor: pointer;
+transition: transform 0.2s, box-shadow 0.2s;
+position: relative;
+overflow: hidden;
+}
+
+.product-card:hover { transform: translateY(-4px); box-shadow: 0 20px 60px rgba(13,13,13,0.12); z-index: 2; }
+
+.product-image {
+height: 260px;
+background: linear-gradient(135deg, #f0ece4, #e8e2d8);
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 4rem;
+position: relative;
+overflow: hidden;
+}
+
+.product-image::after {
+content: attr(data-label);
+position: absolute;
+top: 16px;
+left: 0;
+background: var(–rust);
+color: white;
+font-size: 0.68rem;
+font-weight: 700;
+letter-spacing: 0.1em;
+text-transform: uppercase;
+padding: 4px 12px;
+font-family: ‘DM Sans’, sans-serif;
+}
+
+.product-info { padding: 24px; }
+
+.product-category {
+font-size: 0.68rem;
+font-weight: 600;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+color: var(–stone);
+margin-bottom: 8px;
+}
+
+.product-name {
+font-family: ‘Playfair Display’, serif;
+font-size: 1.1rem;
+font-weight: 700;
+margin-bottom: 8px;
+line-height: 1.3;
+}
+
+.product-desc {
+font-size: 0.82rem;
+color: var(–stone);
+line-height: 1.6;
+margin-bottom: 20px;
+}
+
+.product-footer {
+display: flex;
+align-items: center;
+justify-content: space-between;
+}
+
+.product-price {
+font-size: 1.25rem;
+font-weight: 700;
+color: var(–ink);
+}
+
+.product-price small {
+display: block;
+font-size: 0.72rem;
+color: var(–stone);
+font-weight: 400;
+text-decoration: line-through;
+}
+
+.add-to-cart {
+background: var(–ink);
+color: var(–paper);
+border: none;
+padding: 10px 20px;
+font-family: ‘DM Sans’, sans-serif;
+font-weight: 600;
+font-size: 0.78rem;
+letter-spacing: 0.08em;
+text-transform: uppercase;
+cursor: pointer;
+transition: background 0.2s;
+}
+
+.add-to-cart:hover { background: var(–gold); color: var(–ink); }
+
+/* BANNER */
+.promo-banner {
+background: var(–ink);
+color: var(–paper);
+padding: 80px 48px;
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 64px;
+align-items: center;
+position: relative;
+overflow: hidden;
+}
+
+.promo-banner::before {
+content: ‘50%’;
+position: absolute;
+right: -40px;
+top: 50%;
+transform: translateY(-50%);
+font-family: ‘Playfair Display’, serif;
+font-size: 22rem;
+font-weight: 900;
+opacity: 0.03;
+line-height: 1;
+pointer-events: none;
+color: var(–gold);
+}
+
+.promo-eyebrow {
+font-size: 0.72rem;
+font-weight: 600;
+letter-spacing: 0.3em;
+text-transform: uppercase;
+color: var(–gold);
+margin-bottom: 16px;
+}
+
+.promo-title {
+font-family: ‘Playfair Display’, serif;
+font-size: 3rem;
+font-weight: 900;
+line-height: 1.1;
+margin-bottom: 20px;
+}
+
+.promo-title em { font-style: italic; color: var(–gold-light); }
+
+.promo-desc {
+opacity: 0.7;
+line-height: 1.7;
+margin-bottom: 32px;
+}
+
+.countdown {
+display: flex;
+gap: 24px;
+}
+
+.count-item { text-align: center; }
+
+.count-num {
+font-family: ‘Playfair Display’, serif;
+font-size: 2.8rem;
+font-weight: 900;
+color: var(–gold-light);
+line-height: 1;
+display: block;
+}
+
+.count-label {
+font-size: 0.65rem;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+opacity: 0.5;
+margin-top: 4px;
+}
+
+.count-sep {
+font-family: ‘Playfair Display’, serif;
+font-size: 2.4rem;
+font-weight: 900;
+color: var(–gold);
+opacity: 0.4;
+align-self: flex-start;
+padding-top: 4px;
+}
+
+.promo-products {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 16px;
+}
+
+.promo-product {
+background: rgba(255,255,255,0.04);
+border: 1px solid rgba(200,149,42,0.2);
+padding: 20px;
+display: flex;
+gap: 16px;
+align-items: center;
+transition: border-color 0.2s, background 0.2s;
+cursor: pointer;
+}
+
+.promo-product:hover {
+border-color: var(–gold);
+background: rgba(200,149,42,0.08);
+}
+
+.promo-product-icon { font-size: 2rem; flex-shrink: 0; }
+
+.promo-product-name {
+font-weight: 600;
+font-size: 0.88rem;
+margin-bottom: 4px;
+}
+
+.promo-product-price { color: var(–gold); font-weight: 700; font-size: 0.95rem; }
+.promo-product-orig { color: var(–stone); font-size: 0.72rem; text-decoration: line-through; }
+
+/* TESTIMONIALS */
+.testimonials { background: var(–cream); }
+
+.testimonials-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 24px;
+}
+
+.testimonial {
+background: white;
+padding: 40px 32px;
+border-top: 3px solid var(–gold);
+position: relative;
+}
+
+.stars { color: var(–gold); font-size: 1rem; letter-spacing: 2px; margin-bottom: 20px; }
+
+.testimonial-text {
+font-size: 0.95rem;
+line-height: 1.75;
+color: #3a3530;
+margin-bottom: 24px;
+font-style: italic;
+}
+
+.testimonial-author {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+
+.author-avatar {
+width: 44px;
+height: 44px;
+background: var(–ink);
+color: var(–gold-light);
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+font-family: ‘Playfair Display’, serif;
+font-size: 1.1rem;
+font-weight: 700;
+flex-shrink: 0;
+}
+
+.author-name { font-weight: 600; font-size: 0.88rem; }
+.author-location { font-size: 0.75rem; color: var(–stone); }
+
+/* NEWSLETTER */
+.newsletter {
+background: var(–gold);
+padding: 72px 48px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 48px;
+}
+
+.newsletter-text h2 {
+font-family: ‘Playfair Display’, serif;
+font-size: 2rem;
+font-weight: 900;
+color: var(–ink);
+margin-bottom: 8px;
+}
+
+.newsletter-text p { color: rgba(13,13,13,0.65); font-size: 0.95rem; }
+
+.newsletter-form { display: flex; gap: 0; flex: 0 0 480px; }
+
+.newsletter-input {
+flex: 1;
+padding: 16px 24px;
+border: 2px solid var(–ink);
+border-right: none;
+background: white;
+font-family: ‘DM Sans’, sans-serif;
+font-size: 0.9rem;
+outline: none;
+}
+
+.newsletter-submit {
+background: var(–ink);
+color: var(–paper);
+border: 2px solid var(–ink);
+padding: 16px 28px;
+font-family: ‘DM Sans’, sans-serif;
+font-weight: 700;
+font-size: 0.82rem;
+letter-spacing: 0.1em;
+text-transform: uppercase;
+cursor: pointer;
+transition: background 0.2s;
+white-space: nowrap;
+}
+
+.newsletter-submit:hover { background: var(–rust); border-color: var(–rust); }
+
+/* FOOTER */
+footer {
+background: var(–ink);
+color: var(–paper);
+padding: 64px 48px 32px;
+}
+
+.footer-top {
+display: grid;
+grid-template-columns: 1.5fr 1fr 1fr 1fr;
+gap: 48px;
+padding-bottom: 48px;
+border-bottom: 1px solid rgba(255,255,255,0.08);
+margin-bottom: 32px;
+}
+
+.footer-brand .logo { font-size: 1.4rem; display: block; margin-bottom: 16px; }
+
+.footer-brand p {
+font-size: 0.85rem;
+opacity: 0.55;
+line-height: 1.7;
+max-width: 260px;
+}
+
+.footer-col h4 {
+font-size: 0.72rem;
+font-weight: 700;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+color: var(–gold);
+margin-bottom: 20px;
+}
+
+.footer-col a {
+display: block;
+color: rgba(245,240,232,0.55);
+text-decoration: none;
+font-size: 0.88rem;
+margin-bottom: 10px;
+transition: color 0.2s;
+}
+
+.footer-col a:hover { color: var(–paper); }
+
+.footer-bottom {
+display: flex;
+align-items: center;
+justify-content: space-between;
+font-size: 0.78rem;
+opacity: 0.4;
+}
+
+/* CART SIDEBAR */
+.cart-overlay {
+position: fixed;
+inset: 0;
+background: rgba(0,0,0,0.5);
+z-index: 200;
+opacity: 0;
+pointer-events: none;
+transition: opacity 0.3s;
+}
+
+.cart-overlay.open { opacity: 1; pointer-events: all; }
+
+.cart-sidebar {
+position: fixed;
+top: 0;
+right: -480px;
+width: 480px;
+height: 100vh;
+background: var(–cream);
+z-index: 201;
+transition: right 0.35s cubic-bezier(0.4,0,0.2,1);
+display: flex;
+flex-direction: column;
+box-shadow: -20px 0 60px rgba(0,0,0,0.2);
+}
+
+.cart-sidebar.open { right: 0; }
+
+.cart-header {
+padding: 24px 32px;
+background: var(–ink);
+color: var(–paper);
+display: flex;
+align-items: center;
+justify-content: space-between;
+}
+
+.cart-header h3 {
+font-family: ‘Playfair Display’, serif;
+font-size: 1.3rem;
+font-weight: 700;
+}
+
+.close-cart {
+background: none;
+border: none;
+color: var(–paper);
+font-size: 1.5rem;
+cursor: pointer;
+opacity: 0.7;
+transition: opacity 0.2s;
+line-height: 1;
+}
+
+.close-cart:hover { opacity: 1; }
+
+.cart-items { flex: 1; overflow-y: auto; padding: 24px 32px; }
+
+.cart-empty {
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+height: 200px;
+gap: 12px;
+opacity: 0.4;
+font-size: 0.9rem;
+}
+
+.cart-empty span { font-size: 2.5rem; }
+
+.cart-item {
+display: flex;
+gap: 16px;
+padding: 16px 0;
+border-bottom: 1px solid var(–border);
+align-items: center;
+}
+
+.cart-item-icon {
+width: 64px;
+height: 64px;
+background: white;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 1.8rem;
+flex-shrink: 0;
+border: 1px solid var(–border);
+}
+
+.cart-item-name { font-weight: 600; font-size: 0.9rem; margin-bottom: 4px; }
+.cart-item-price { color: var(–gold); font-weight: 700; font-size: 0.95rem; }
+
+.cart-item-qty {
+display: flex;
+align-items: center;
+gap: 12px;
+margin-top: 8px;
+}
+
+.qty-btn {
+width: 28px;
+height: 28px;
+background: var(–ink);
+color: white;
+border: none;
+cursor: pointer;
+font-size: 1rem;
+display: flex;
+align-items: center;
+justify-content: center;
+transition: background 0.2s;
+font-family: ‘DM Sans’, sans-serif;
+}
+
+.qty-btn:hover { background: var(–gold); color: var(–ink); }
+.qty-num { font-weight: 600; min-width: 20px; text-align: center; }
+
+.remove-item {
+background: none;
+border: none;
+color: var(–stone);
+cursor: pointer;
+font-size: 1.1rem;
+margin-left: auto;
+transition: color 0.2s;
+line-height: 1;
+}
+
+.remove-item:hover { color: var(–rust); }
+
+.cart-footer { padding: 24px 32px; background: white; border-top: 2px solid var(–border); }
+
+.cart-total {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 20px;
+}
+
+.cart-total span:first-child {
+font-size: 0.8rem;
+font-weight: 600;
+letter-spacing: 0.1em;
+text-transform: uppercase;
+color: var(–stone);
+}
+
+.cart-total-price {
+font-family: ‘Playfair Display’, serif;
+font-size: 1.5rem;
+font-weight: 700;
+color: var(–ink);
+}
+
+.checkout-btn {
+width: 100%;
+background: var(–gold);
+color: var(–ink);
+border: none;
+padding: 18px;
+font-family: ‘DM Sans’, sans-serif;
+font-weight: 700;
+font-size: 0.9rem;
+letter-spacing: 0.1em;
+text-transform: uppercase;
+cursor: pointer;
+transition: background 0.2s;
+}
+
+.checkout-btn:hover { background: var(–gold-light); }
+
+/* TOAST */
+.toast {
+position: fixed;
+bottom: 32px;
+left: 50%;
+transform: translateX(-50%) translateY(100px);
+background: var(–ink);
+color: var(–paper);
+padding: 14px 28px;
+font-size: 0.88rem;
+font-weight: 500;
+z-index: 300;
+transition: transform 0.3s cubic-bezier(0.4,0,0.2,1);
+border-left: 4px solid var(–gold);
+white-space: nowrap;
+}
+
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+from { opacity: 0; transform: translateY(20px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-text > * {
+animation: fadeUp 0.6s ease both;
+}
+
+.hero-eyebrow { animation-delay: 0.1s; }
+.hero-title { animation-delay: 0.25s; }
+.hero-desc { animation-delay: 0.4s; }
+.hero-actions { animation-delay: 0.55s; }
+
+@media (max-width: 900px) {
+header { padding: 0 24px; }
+nav { display: none; }
+.section { padding: 48px 24px; }
+.hero { grid-template-columns: 1fr; }
+.hero-image { display: none; }
+.categories-grid { grid-template-columns: repeat(2, 1fr); }
+.products-grid { grid-template-columns: repeat(2, 1fr); }
+.testimonials-grid { grid-template-columns: 1fr; }
+.promo-banner { grid-template-columns: 1fr; }
+.newsletter { flex-direction: column; }
+.newsletter-form { flex: none; width: 100%; }
+.footer-top { grid-template-columns: 1fr 1fr; }
+.cart-sidebar { width: 100%; right: -100%; }
+}
+</style>
+
+</head>
+<body>
+
+<!-- HEADER -->
+
+<header>
+  <div class="logo">МОНГОЛ<span>ДЭЛГҮҮР</span></div>
+  <nav>
+    <a href="#">Нүүр</a>
+    <a href="#">Бараа</a>
+    <a href="#">Урамшуулал</a>
+    <a href="#">Тухай</a>
+    <a href="#">Холбоо барих</a>
+  </nav>
+  <button class="cart-btn" onclick="openCart()">
+    🛒 Сагс
+    <span class="cart-count" id="cartCount">0</span>
+  </button>
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+  <div class="hero-text">
+    <p class="hero-eyebrow">✦ 2025 Шинэ коллекц ✦</p>
+    <h1 class="hero-title">Чанартай<br>бараа <em>таны</em><br>гэрт</h1>
+    <p class="hero-desc">Монголын шилдэг брэндүүдийн бараа бүтээгдэхүүнийг хамгийн боломжийн үнээр захиалаарай. Хурдан хүргэлт, найдвартай үйлчилгээ.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="scrollToProducts()">Бараа үзэх</button>
+      <button class="btn-ghost">Дэлгэрэнгүй</button>
+    </div>
+  </div>
+  <div class="hero-image">
+    <div class="hero-image-placeholder">
+      <span>🏪</span>
+      <p>Шилдэг бараа</p>
+    </div>
+    <div class="hero-badge">50% ХЯМДРАЛ</div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+
+<section class="section" style="background:white;">
+  <div class="section-header">
+    <div class="section-title">
+      <span>Ангилал</span>
+      Бүх төрлийн<br>бараа нэг дор
+    </div>
+    <a href="#" class="see-all">Бүгдийг үзэх →</a>
+  </div>
+  <div class="categories-grid">
+    <div class="cat-card">
+      <div class="cat-icon">👗</div>
+      <div class="cat-name">Хувцас</div>
+      <div class="cat-count">120+ бараа</div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-icon">💻</div>
+      <div class="cat-name">Электроник</div>
+      <div class="cat-count">85+ бараа</div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-icon">🏠</div>
+      <div class="cat-name">Гэр ахуй</div>
+      <div class="cat-count">200+ бараа</div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-icon">🌿</div>
+      <div class="cat-name">Хүнс</div>
+      <div class="cat-count">150+ бараа</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+
+<section class="section products-bg" id="products">
+  <div class="section-header">
+    <div class="section-title">
+      <span>Онцлох</span>
+      Эрэлттэй бараанууд
+    </div>
+    <a href="#" class="see-all">Бүгдийг үзэх →</a>
+  </div>
+  <div class="products-grid">
+
+```
+<div class="product-card">
+  <div class="product-image" data-label="ШИНЭ">🎧</div>
+  <div class="product-info">
+    <div class="product-category">Электроник</div>
+    <div class="product-name">Утасгүй чихэвч Pro</div>
+    <div class="product-desc">40 цагийн батарей, идэвхтэй чимээ дарагч технологи</div>
+    <div class="product-footer">
+      <div class="product-price">
+        <small>₮180,000</small>
+        ₮120,000
+      </div>
+      <button class="add-to-cart" onclick="addToCart('Утасгүй чихэвч Pro', 120000, '🎧')">+ Сагсанд</button>
+    </div>
+  </div>
+</div>
+
+<div class="product-card">
+  <div class="product-image" data-label="ХЯМДРАЛ">👟</div>
+  <div class="product-info">
+    <div class="product-category">Хувцас</div>
+    <div class="product-name">Спорт гутал Ultra</div>
+    <div class="product-desc">Хөнгөн материал, амьсгалдаг технологи, тав тухтай</div>
+    <div class="product-footer">
+      <div class="product-price">
+        <small>₮95,000</small>
+        ₮72,000
+      </div>
+      <button class="add-to-cart" onclick="addToCart('Спорт гутал Ultra', 72000, '👟')">+ Сагсанд</button>
+    </div>
+  </div>
+</div>
+
+<div class="product-card">
+  <div class="product-image" data-label="ЭРЭЛТТЭЙ">☕</div>
+  <div class="product-info">
+    <div class="product-category">Гэр ахуй</div>
+    <div class="product-name">Ухаалаг цайны аяга</div>
+    <div class="product-desc">Температур харуулагч дисплей, 8 цаг хүйтрэхгүй</div>
+    <div class="product-footer">
+      <div class="product-price">
+        ₮45,000
+      </div>
+      <button class="add-to-cart" onclick="addToCart('Ухаалаг цайны аяга', 45000, '☕')">+ Сагсанд</button>
+    </div>
+  </div>
+</div>
+
+<div class="product-card">
+  <div class="product-image" data-label="ШИНЭ">📱</div>
+  <div class="product-info">
+    <div class="product-category">Электроник</div>
+    <div class="product-name">Утасны бүрхэвч Premium</div>
+    <div class="product-desc">Бүх загварт тохирно, унагалтаас хамгаалагдсан</div>
+    <div class="product-footer">
+      <div class="product-price">₮18,000</div>
+      <button class="add-to-cart" onclick="addToCart('Утасны бүрхэвч Premium', 18000, '📱')">+ Сагсанд</button>
+    </div>
+  </div>
+</div>
+
+<div class="product-card">
+  <div class="product-image" data-label="ХЯМДРАЛ">🕯️</div>
+  <div class="product-info">
+    <div class="product-category">Гэр ахуй</div>
+    <div class="product-name">Аромат лаа сет</div>
+    <div class="product-desc">3 ширхэг лаа, байгалийн зандан мод, лаванда үнэртэй</div>
+    <div class="product-footer">
+      <div class="product-price">
+        <small>₮38,000</small>
+        ₮28,000
+      </div>
+      <button class="add-to-cart" onclick="addToCart('Аромат лаа сет', 28000, '🕯️')">+ Сагсанд</button>
+    </div>
+  </div>
+</div>
+
+<div class="product-card">
+  <div class="product-image" data-label="ЭРЭЛТТЭЙ">🎒</div>
+  <div class="product-info">
+    <div class="product-category">Хувцас</div>
+    <div class="product-name">Нуруун уут Traveler</div>
+    <div class="product-desc">35L, USB цэнэглэх порт, усны тэсвэртэй материал</div>
+    <div class="product-footer">
+      <div class="product-price">₮85,000</div>
+      <button class="add-to-cart" onclick="addToCart('Нуруун уут Traveler', 85000, '🎒')">+ Сагсанд</button>
+    </div>
+  </div>
+</div>
+```
+
+  </div>
+</section>
+
+<!-- PROMO BANNER -->
+
+<section class="promo-banner">
+  <div>
+    <div class="promo-eyebrow">✦ Онцгой санал ✦</div>
+    <h2 class="promo-title">Зун гарсан<br><em>хямдрал</em> эхэллээ</h2>
+    <p class="promo-desc">Хязгаарлагдмал цагийн урамшуулал. Сонгосон бараануудад 30-50% хямдрал авах боломж.</p>
+    <div class="countdown">
+      <div class="count-item">
+        <span class="count-num" id="hours">12</span>
+        <div class="count-label">Цаг</div>
+      </div>
+      <span class="count-sep">:</span>
+      <div class="count-item">
+        <span class="count-num" id="mins">45</span>
+        <div class="count-label">Минут</div>
+      </div>
+      <span class="count-sep">:</span>
+      <div class="count-item">
+        <span class="count-num" id="secs">30</span>
+        <div class="count-label">Секунд</div>
+      </div>
+    </div>
+  </div>
+  <div class="promo-products">
+    <div class="promo-product" onclick="addToCart('Ухаалаг цаг', 89000, '⌚')">
+      <div class="promo-product-icon">⌚</div>
+      <div>
+        <div class="promo-product-name">Ухаалаг цаг</div>
+        <div class="promo-product-orig">₮180,000</div>
+        <div class="promo-product-price">₮89,000</div>
+      </div>
+    </div>
+    <div class="promo-product" onclick="addToCart('Зурагт дэлгэц 32"', 320000, '🖥️')">
+      <div class="promo-product-icon">🖥️</div>
+      <div>
+        <div class="promo-product-name">Зурагт дэлгэц</div>
+        <div class="promo-product-orig">₮640,000</div>
+        <div class="promo-product-price">₮320,000</div>
+      </div>
+    </div>
+    <div class="promo-product" onclick="addToCart('Bluetooth чанга яриа', 45000, '🔊')">
+      <div class="promo-product-icon">🔊</div>
+      <div>
+        <div class="promo-product-name">Bluetooth яриа</div>
+        <div class="promo-product-orig">₮90,000</div>
+        <div class="promo-product-price">₮45,000</div>
+      </div>
+    </div>
+    <div class="promo-product" onclick="addToCart('Камер нэмэлт', 55000, '📷')">
+      <div class="promo-product-icon">📷</div>
+      <div>
+        <div class="promo-product-name">Камер нэмэлт</div>
+        <div class="promo-product-orig">₮110,000</div>
+        <div class="promo-product-price">₮55,000</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+
+<section class="section testimonials">
+  <div class="section-header">
+    <div class="section-title">
+      <span>Үнэлгээ</span>
+      Хэрэглэгчдийн сэтгэгдэл
+    </div>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"Маш хурдан хүргэлт, бараа нь маш чанартай байлаа. Дараагийн удаа ч энэ дэлгүүрээс захиална."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">Б</div>
+        <div>
+          <div class="author-name">Болд-Эрдэнэ</div>
+          <div class="author-location">Улаанбаатар</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"Үнэ чанарын харьцаа маш сайн. Захиалга өгсний дараа 2 хоногт ирлээ. Санал болгож байна!"</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">О</div>
+        <div>
+          <div class="author-name">Оюунцэцэг</div>
+          <div class="author-location">Дархан</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial">
+      <div class="stars">★★★★☆</div>
+      <p class="testimonial-text">"Үйлчилгээ маш сайн, асуулт тавихад тэр даруй хариулдаг. Бараа нь зурган дээрх шигээ тохирсон."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">Т</div>
+        <div>
+          <div class="author-name">Төгсжаргал</div>
+          <div class="author-location">Эрдэнэт</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+
+<section class="newsletter">
+  <div class="newsletter-text">
+    <h2>Мэдэгдэл авах</h2>
+    <p>Шинэ бараа, урамшуулал, хямдралын мэдээлэл хамгийн түрүүнд аваарай</p>
+  </div>
+  <div class="newsletter-form">
+    <input type="email" class="newsletter-input" placeholder="Таны и-мэйл хаяг...">
+    <button class="newsletter-submit" onclick="showToast('Амжилттай бүртгэгдлээ! 🎉')">Бүртгүүлэх</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="logo">МОНГОЛ<span style="color:var(--paper)">ДЭЛГҮҮР</span></span>
+      <p>Монголын хамгийн найдвартай онлайн дэлгүүр. Чанартай бараа, хурдан хүргэлт, найрсаг үйлчилгээ.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Дэлгүүр</h4>
+      <a href="#">Бүх бараа</a>
+      <a href="#">Шинэ ирэлт</a>
+      <a href="#">Хямдралтай</a>
+      <a href="#">Онцлох бараа</a>
+    </div>
+    <div class="footer-col">
+      <h4>Мэдээлэл</h4>
+      <a href="#">Тухай бидний</a>
+      <a href="#">Хүргэлтийн нөхцөл</a>
+      <a href="#">Буцаалтын бодлого</a>
+      <a href="#">Нууцлалын бодлого</a>
+    </div>
+    <div class="footer-col">
+      <h4>Холбоо барих</h4>
+      <a href="#">📞 7700-0000</a>
+      <a href="#">✉️ info@mongoldel.mn</a>
+      <a href="#">📍 СБД, Улаанбаатар</a>
+      <a href="#">💬 Messenger</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 МонголДэлгүүр. Бүх эрх хуулиар хамгаалагдсан.</span>
+    <span>💳 Visa · Mastercard · QPay · SocialPay</span>
+  </div>
+</footer>
+
+<!-- CART SIDEBAR -->
+
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3>🛒 Миний сагс</h3>
+    <button class="close-cart" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">
+      <span>🛒</span>
+      <p>Сагс хоосон байна</p>
+    </div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span>Нийт дүн</span>
+      <span class="cart-total-price" id="cartTotal">₮0</span>
+    </div>
+    <button class="checkout-btn" onclick="checkout()">Захиалга өгөх →</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+
+<div class="toast" id="toast"></div>
+
+<script>
+  let cart = [];
+  let countdown = { h: 11, m: 47, s: 23 };
+
+  // Countdown
+  setInterval(() => {
+    countdown.s--;
+    if (countdown.s < 0) { countdown.s = 59; countdown.m--; }
+    if (countdown.m < 0) { countdown.m = 59; countdown.h--; }
+    if (countdown.h < 0) { countdown.h = 23; countdown.m = 59; countdown.s = 59; }
+    document.getElementById('hours').textContent = String(countdown.h).padStart(2,'0');
+    document.getElementById('mins').textContent = String(countdown.m).padStart(2,'0');
+    document.getElementById('secs').textContent = String(countdown.s).padStart(2,'0');
+  }, 1000);
+
+  function addToCart(name, price, icon) {
+    const existing = cart.find(i => i.name === name);
+    if (existing) {
+      existing.qty++;
+    } else {
+      cart.push({ name, price, icon, qty: 1 });
+    }
+    updateCart();
+    showToast(`${icon} "${name}" сагсанд нэмэгдлээ!`);
+    openCart();
+  }
+
+  function updateCart() {
+    const count = cart.reduce((s, i) => s + i.qty, 0);
+    document.getElementById('cartCount').textContent = count;
+
+    const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+    document.getElementById('cartTotal').textContent = '₮' + total.toLocaleString();
+
+    const container = document.getElementById('cartItems');
+    if (cart.length === 0) {
+      container.innerHTML = '<div class="cart-empty"><span>🛒</span><p>Сагс хоосон байна</p></div>';
+      return;
+    }
+
+    container.innerHTML = cart.map((item, idx) => `
+      <div class="cart-item">
+        <div class="cart-item-icon">${item.icon}</div>
+        <div style="flex:1">
+          <div class="cart-item-name">${item.name}</div>
+          <div class="cart-item-price">₮${item.price.toLocaleString()}</div>
+          <div class="cart-item-qty">
+            <button class="qty-btn" onclick="changeQty(${idx}, -1)">−</button>
+            <span class="qty-num">${item.qty}</span>
+            <button class="qty-btn" onclick="changeQty(${idx}, 1)">+</button>
+          </div>
+        </div>
+        <button class="remove-item" onclick="removeItem(${idx})">🗑</button>
+      </div>
+    `).join('');
+  }
+
+  function changeQty(idx, delta) {
+    cart[idx].qty += delta;
+    if (cart[idx].qty <= 0) cart.splice(idx, 1);
+    updateCart();
+  }
+
+  function removeItem(idx) {
+    cart.splice(idx, 1);
+    updateCart();
+  }
+
+  function openCart() {
+    document.getElementById('cartOverlay').classList.add('open');
+    document.getElementById('cartSidebar').classList.add('open');
+  }
+
+  function closeCart() {
+    document.getElementById('cartOverlay').classList.remove('open');
+    document.getElementById('cartSidebar').classList.remove('open');
+  }
+
+  function checkout() {
+    if (cart.length === 0) { showToast('Сагс хоосон байна!'); return; }
+    const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+    cart = [];
+    updateCart();
+    closeCart();
+    showToast(`✅ Захиалга амжилттай! Нийт: ₮${total.toLocaleString()}`);
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3000);
+  }
+
+  function scrollToProducts() {
+    document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>
